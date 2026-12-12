@@ -6,10 +6,13 @@
 :root{font-family:system-ui,'Yu Gothic',sans-serif;color:#172c3c;background:#f2f5f7;font-size:14px}*{box-sizing:border-box}body{margin:0}header{background:#142e40;color:white;padding:24px 34px;display:flex;justify-content:space-between;gap:20px;align-items:center}h1{font-size:25px;margin:5px 0}h2{font-size:21px;margin:0 0 10px}h3{font-size:15px}small,.muted{color:#647787}header small{color:#a8c7d9}.tag{display:inline-block;border-radius:20px;padding:5px 10px;background:#e4edf3;color:#244d65;font-size:12px}.warn{background:#fff0ce;color:#79520a}.good{background:#dff3eb;color:#176049}.layout{display:grid;grid-template-columns:235px minmax(0,1fr);max-width:1600px;margin:auto}aside{padding:26px 18px;border-right:1px solid #d9e1e6;min-height:90vh}button,select,input{font:inherit}button{cursor:pointer}.event{display:block;text-align:left;width:100%;border:0;border-radius:8px;background:transparent;padding:13px;margin-bottom:6px;color:#244357}.event.active{background:#dcebf3;font-weight:700;border-left:3px solid #087e96}main{padding:26px 30px;min-width:0}.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:22px}.card{background:white;border:1px solid #dae3e9;border-radius:10px;padding:17px}.num{font-size:29px;font-weight:700;display:block;margin-top:7px}.panel{background:white;border:1px solid #dae3e9;border-radius:10px;padding:22px;margin-bottom:18px}.controls{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin:18px 0}select,input{padding:9px;border:1px solid #b9c9d4;border-radius:6px;background:white;max-width:100%}select{max-width:540px}input{min-width:230px}.tabs{display:flex;gap:6px;border-bottom:1px solid #d9e1e6;margin-bottom:18px}.tabs button{border:0;padding:12px 18px;background:transparent;color:#597080}.tabs button.active{color:#086e84;border-bottom:3px solid #087e96;font-weight:700}.scroll{overflow:auto;max-height:580px}table{border-collapse:collapse;width:100%;white-space:nowrap;font-size:13px}th{position:sticky;top:0;background:#edf3f6;text-align:left;color:#496474}td,th{padding:11px 13px;border-bottom:1px solid #e4ebef}td.number{text-align:right;font-variant-numeric:tabular-nums}td.note{white-space:pre-wrap;min-width:220px;max-width:420px;overflow-wrap:anywhere}tr:hover td{background:#f5fafc}.notice{padding:12px 16px;border-left:3px solid #dbab42;background:#fff9eb;line-height:1.8;margin:12px 0}.steps{display:flex;gap:9px;flex-wrap:wrap;margin:16px 0}.step{background:#f0f5f8;padding:12px;border-radius:8px;flex:1;min-width:130px}.details{display:grid;grid-template-columns:160px minmax(0,1fr);gap:12px;line-height:1.7}.details div{overflow-wrap:anywhere}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f5f7f9;padding:14px;font-size:12px}.empty{padding:32px;text-align:center;color:#6c7f8e}footer{font-size:12px;color:#647787;line-height:1.8;margin:20px 0}.linkbutton{padding:9px 14px;border:1px solid #b9c9d4;background:white;border-radius:6px}@media(max-width:800px){.layout{grid-template-columns:1fr}aside{min-height:0;border-right:0;display:flex;overflow:auto;padding:12px}.event{min-width:160px;margin:0}aside h3,aside p{display:none}main{padding:16px}.cards{grid-template-columns:repeat(2,1fr)}header{padding:18px}.details{grid-template-columns:1fr}.tabs button{padding:10px}}
 [hidden]{display:none!important}
 @media(max-width:800px){header{display:block}header .tag{margin-top:8px}#events{display:flex;gap:6px}.event{white-space:nowrap;width:auto}h1{font-size:23px}}
+
+main,.panel{min-width:0}body{line-height:1.55}table{font-variant-numeric:tabular-nums}tbody tr:nth-child(even){background:#f3f7fa}td,th{padding:9px 12px}a{color:#075889;text-underline-offset:3px}a:focus-visible,button:focus-visible{outline:3px solid #c37600}#permalink{display:inline-block;margin:4px 0 12px}#pilotResults{padding:14px;background:#eef5f9;margin:12px 0}#pilotResults ul{padding-left:22px;columns:2}#pilotResults li{break-inside:avoid;padding:4px}.scroll{max-width:100%;overflow:auto}
+@media(max-width:800px){.layout{display:block}aside{padding:10px}aside h3,aside p{display:none}#events{overflow-x:auto;padding-bottom:6px}main{padding:10px}.panel{padding:12px}.cards{display:flex;overflow:auto}.cards>*{min-width:95px}.tabs{overflow:auto}.tabs button{white-space:nowrap}#pilotResults ul{columns:1}#rankingRows td:nth-child(2){white-space:nowrap}}
 </style></head><body>
 <header><div><small>JAPAN RANKING SYSTEM / 2026</small><h1>NRS 計算レビュー</h1></div><span class="tag warn">検証中 · 公式結果ではありません</span></header>
 <div class="layout"><aside><div id="events"></div><h3>データの扱い</h3><p class="muted">公開レビュー版。<br>通信・外部送信は行いません。</p></aside><main>
-<div class="cards" id="cards"></div><section class="panel"><h2 id="eventTitle"></h2><div class="muted" id="updated"></div>
+<div class="cards" id="cards"></div><section class="panel"><h2 id="eventTitle"></h2><a id="permalink" href="#view=ranking">この成績へのリンク</a><div class="muted" id="updated"></div>
 <div class="controls"><label for="task">タスク・原本 </label><select id="task"></select></div><div id="status"></div><div id="steps" class="steps"></div>
 <div class="tabs" role="tablist"><button data-tab="scores" class="active">得点一覧</button><button data-tab="checks">照合・確認事項</button><button data-tab="trace">計算の経過・根拠</button></div>
 <div id="content"></div></section><footer id="footer"></footer></main></div>
@@ -49,10 +52,10 @@ function renderStandings(){const s=data.standings;navigation();
  $('task').closest('.controls').hidden=true;$('steps').hidden=true;document.querySelector('.tabs').hidden=true;
  $('status').innerHTML='<span class="tag">'+e(s.source)+'</span><div class="notice">'+e(s.note)+' 佐賀ＩＢＦ #12は総合集計対象外です。</div>';
  $('content').innerHTML='<div class="controls"><input id="rankingSearch" aria-label="氏名・登録番号で総合成績を検索" placeholder="氏名・登録番号で検索"><span class="muted">横にスクロールすると上位7タスクの内訳を確認できます。</span></div><div id="rankingRows"></div>';
- const show=()=>{const q=$('rankingSearch').value.toLowerCase();const rows=s.rows.filter(r=>(r.name+' '+r.registration_id).toLowerCase().includes(q));const note=r=>!r.total_tied?'':r.count?'同点：最高点 '+r.maximum+'点 ／ 最低点 '+r.minimum+'点 ／ 差 '+r.spread+'点':'同点：タスク参加なし';$('rankingRows').innerHTML=rows.length?table(['暫定順位','氏名','NRS登録番号','得点（特別加点0点）','備考','採用数','平均','上位7合計','加点','Top1','Top2','Top3','Top4','Top5','Top6','Top7'],rows.map(r=>[r.rank,r.name,r.registration_id,r.total,note(r),r.count,r.average,r.top7.reduce((a,v)=>a+Number(v||0),0),r.bonus===null?'未確認':r.bonus,...r.top7])):'<div class="empty">該当する選手はいません</div>';};$('rankingSearch').oninput=show;show();
+ const show=()=>{const q=$('rankingSearch').value.toLowerCase();const rows=s.rows.filter(r=>(r.name+' '+r.registration_id).toLowerCase().includes(q));const note=r=>!r.total_tied?'':r.count?'同点：最高点 '+r.maximum+'点 ／ 最低点 '+r.minimum+'点 ／ 差 '+r.spread+'点':'同点：タスク参加なし';$('rankingRows').innerHTML=rows.length?table(['暫定順位','氏名','NRS登録番号','得点（特別加点0点）','備考','採用数','平均','上位7合計','加点','Top1','Top2','Top3','Top4','Top5','Top6','Top7'],rows.map(r=>[r.rank,r.name,r.registration_id,r.total,note(r),r.count,r.average,r.top7.reduce((a,v)=>a+Number(v||0),0),r.bonus===null?'未確認':r.bonus,...r.top7])):'<div class="empty">該当する選手はいません</div>';document.querySelectorAll('#rankingRows tbody tr').forEach((tr,i)=>{const a=document.createElement('a');a.href='#pilot='+encodeURIComponent(rows[i].registration_id);a.textContent=rows[i].name;tr.cells[1].replaceChildren(a)});};$('rankingSearch').oninput=show;show();
  $('footer').textContent='競技結果と登録情報から本システムで再計算した公開テスト版です。Excelは計算後の差分検査専用です。平均は整数に四捨五入してから総合点を計算します。大会原本の確定状況は各タスクをご確認ください。';
 }
-function render(){if(eventIndex===-1){renderStandings();return;}if(eventIndex===-2||eventIndex===-3){renderOverview();return;}const event=data.events[eventIndex],t=current(),source=t.view_kind==='source';navigation();
+function renderPage(){if(eventIndex===-1){renderStandings();return;}if(eventIndex===-2||eventIndex===-3){renderOverview();return;}const event=data.events[eventIndex],t=current(),source=t.view_kind==='source';navigation();
  $('task').closest('.controls').hidden=false;$('steps').hidden=false;document.querySelector('.tabs').hidden=false;
  const computed=data.events.flatMap(x=>x.tasks).filter(x=>x.view_kind==='calculated'),unique=[...new Map(computed.map(x=>[x.reference_sheet,x])).values()];
  $('cards').innerHTML=[['大会',data.events.length],['システム計算タスク',unique.length],['計算対象の延べ人数',unique.reduce((a,x)=>a+x.matched_count,0)],['Excelと差のあるタスク',unique.filter(x=>x.verification?.status==='different').length]].map(([a,b])=>'<div class="card"><span class="muted">'+a+'</span><span class="num">'+b+'</span></div>').join('');
@@ -82,5 +85,37 @@ function render(){if(eventIndex===-1){renderStandings();return;}if(eventIndex===
  }
  $('footer').textContent='ビューアー生成：'+new Date(data.generated_at).toLocaleString('ja-JP')+'。同一タスクの別原本は切替で比較できます。上部件数は計算シート単位で重複を除外しています。公開許可された氏名・NRS登録番号・会員番号・登録日・成績を表示しています。連絡先は含みません。';
 }
-$('task').onchange=()=>{taskIndex=+$('task').value;render()};document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;render()});render();
+
+const overviewRoutes={'-1':'ranking','-2':'checks','-3':'registry'};
+const scoreLinks=new Map(data.events.flatMap(ev=>ev.tasks.map(t=>[t.reference_sheet,'#task='+encodeURIComponent(t.reference_sheet)])));
+function currentLink(){
+ if(eventIndex<0)return '#view='+overviewRoutes[eventIndex];
+ return '#task='+encodeURIComponent(current().reference_sheet)+'&tab='+encodeURIComponent(tab);
+}
+function render(){
+ renderPage();
+ const hash=currentLink();
+ if(location.hash!==hash)history.pushState(null,'',hash);
+ $('permalink').href=hash;
+}
+function openLink(){
+ const params=new URLSearchParams(location.hash.slice(1));
+ const task=params.get('task'),pilot=params.get('pilot');
+ eventIndex=Object.keys(overviewRoutes).map(Number).find(i=>overviewRoutes[i]===params.get('view'))??(data.standings?-1:0);
+ taskIndex=0;tab='scores';
+ if(task)for(const [i,ev] of data.events.entries()){
+  const j=ev.tasks.findIndex(t=>t.reference_sheet===task);
+  if(j>=0){eventIndex=i;taskIndex=j;tab=['checks','trace'].includes(params.get('tab'))?params.get('tab'):'scores';break;}
+ }
+ renderPage();
+ const row=pilot && data.standings?.rows.find(r=>r.registration_id===pilot);
+ if(row && eventIndex===-1){
+  const items=row.tasks.map(t=>'<li><a href="'+e(scoreLinks.get(t.task_id))+'">'+e(t.task_id)+'</a>　'+e(t.score)+'点</li>').join('');
+  $('content').innerHTML='<article id="pilotResults"><a href="#view=ranking">← 総合成績</a><h3>'+e(row.name)+' 選手の成績</h3><p>総合 '+e(row.rank)+'位　'+e(row.total)+'点 ／ '+e(row.count)+'タスク</p><ul>'+items+'</ul></article>';
+ }
+ $('permalink').href=row?'#pilot='+encodeURIComponent(row.registration_id):currentLink();
+}
+window.addEventListener('hashchange',openLink);
+
+$('task').onchange=()=>{taskIndex=+$('task').value;render()};document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;render()});openLink();
 </script></body></html>
